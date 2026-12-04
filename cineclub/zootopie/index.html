@@ -450,6 +450,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
       <div class="synth" id="suspect-grid-synth" hidden>
         <h3>La mafia est un leurre : le danger siège à la mairie.</h3>
         <p>Mr. Big a tout du méchant de film de gangsters : des gardes du corps, un repaire, une menace de jeter Judy et Nick dans l'eau glacée. Pourtant il aide l'enquête. Le maire Lionheart est arrêté, mais il ne faisait que cacher les malades pour garder sa place. La vraie coupable est la petite brebis gentille qu'on ne soupçonnait pas, au cœur du pouvoir. C'est la leçon du polar social : l'enquête finit par faire l'autopsie de toute une société.</p>
+        <p><strong>Le piège du nom :</strong> « hurleurs nocturnes », on entend des loups, des prédateurs. Judy le croit, et les loups qui hurlent à Cliffside semblent lui donner raison. En réalité, ce sont des fleurs ! L'arme est une plante et la coupable une brebis. Le film nous fait commettre l'erreur qu'il dénonce : accuser les prédateurs sur une simple impression.</p>
       </div>
       <div class="quiz-grid" id="polar-quiz"></div>
     </section>
@@ -811,7 +812,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
   /* --- Mission 6 : le tableau des suspects --- */
   const ROLES = [
     { v: "leurre", t: "Fausse piste" }, { v: "allie", t: "Allié de l'enquête" },
-    { v: "victime", t: "Victime" }, { v: "cerveau", t: "Cerveau du complot" }
+    { v: "victime", t: "Victime" }, { v: "cerveau", t: "Cerveau du complot" }, { v: "arme", t: "L'arme du crime" }
   ];
   const SUSPECTS = [
     { f: "🐭", n: "Mr. Big", s: "musaraigne, parrain de Toundraville", d: "Il a des gardes du corps énormes et menace de jeter Judy et Nick dans l'eau glacée.", a: "leurre" },
@@ -821,6 +822,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
     { f: "🦥", n: "Flash", s: "paresseux, employé de l'administration", d: "Très, très lentement, il retrouve une plaque d'immatriculation.", a: "allie" },
     { f: "🦊", n: "Gidéon Grey", s: "renard, pâtissier", d: "Il met Judy sur la piste des hurleurs nocturnes.", a: "allie" },
     { f: "🦊", n: "Nick Wilde", s: "renard, petit arnaqueur", d: "Il connaît la ville par ses marges et ses combines.", a: "allie" },
+    { f: "🌙", n: "Les « hurleurs nocturnes »", s: "un nom qui fait peur", d: "Manchas, terrifié, parle des hurleurs nocturnes. Judy pense aussitôt à des loups… et à Cliffside, des loups gardiens se mettent justement à hurler.", a: "arme" },
     { f: "🐑", n: "Dawn Bellwether", s: "brebis, adjointe au maire", d: "Discrète et serviable, elle aide Judy à accéder aux caméras de la ville.", a: "cerveau" }
   ];
   const sg = $("suspect-grid");

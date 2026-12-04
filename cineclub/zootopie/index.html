@@ -151,6 +151,8 @@ select.pick.wrong { border: 2px solid var(--bad); background: var(--bad-soft); }
 .quote-img { width: 100%; border-radius: 8px; display: block; }
 @media (max-width: 560px) { .quote-panel { grid-template-columns: 1fr; } .quote-img { max-width: 240px; } }
 .pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+.gideon-pair { grid-template-columns: 1fr 1fr; margin-bottom: 16px; }
+.gideon-pair .duo img { object-position: 50% 50%; }
 @media (max-width: 620px) { .pair { grid-template-columns: 1fr; } }
 .duo { margin: 0; border-radius: 10px; overflow: hidden; border: 2px solid var(--line); background: var(--surface); }
 .duo.rumeur { border-color: var(--fox); }
@@ -365,6 +367,10 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
         <span class="when apres">Après le film</span>
         <h2>Gidéon Grey : nature ou histoire ?</h2>
         <p class="consigne">Enfant, le renard Gidéon Grey griffe Judy à la fête de la carotte. Adulte, il est devenu pâtissier et lui présente ses excuses. Pourquoi était-il violent ? <strong>Range chaque explication : « le biais » (la prétendue nature) ou « la vraie cause » (son histoire).</strong></p>
+      </div>
+      <div class="pair gideon-pair">
+        <figure class="duo rumeur"><img id="gid-img1" alt="Enfant, Gidéon Grey plaque Judy au sol et la griffe à la joue."><figcaption><b>Avant</b> · enfant, il griffe Judy à la fête de la carotte</figcaption></figure>
+        <figure class="duo preuve"><img id="gid-img2" alt="Adulte, Gidéon Grey en tablier de pâtissier, la patte sur le cœur, s'excuse."><figcaption><b>Après</b> · adulte, devenu pâtissier, il s'excuse</figcaption></figure>
       </div>
       <div class="sort-grid" id="gideon-grid"></div>
       <div class="actions">
@@ -827,6 +833,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
   ], "m6:quiz");
 
   /* --- Mission 7 : le micro --- */
+  [["m1-1", "gid-img1"], ["m1-7", "gid-img2"]].forEach(([k, id]) => { const im = $(id); if (STILLS[k]) im.src = STILLS[k]; else im.closest("figure").hidden = true; });
   ["m7-1", "m7-2"].forEach((k, i) => { const im = $("m7-img" + (i + 1)); if (STILLS[k]) im.src = STILLS[k]; else im.closest("figure").hidden = true; });
   buildSort("micro-grid", [
     ["À la conférence de presse, Judy parle de « biologie » devant une forêt de micros.", "rumeur"],

@@ -542,6 +542,27 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
       </div>
     </section>
 
+
+    <!-- MISSION 9 : outro, les animaux-miroirs -->
+    <section class="mission" id="m9" role="tabpanel" hidden>
+      <div class="mission-head">
+        <span class="axe">Pour aller plus loin · Une longue tradition</span>
+        <span class="when apres">Après le film</span>
+        <h2>Des animaux pour parler des humains</h2>
+        <p class="consigne"><em>Zootopie</em> n'a rien inventé : depuis l'Antiquité, on fait parler des animaux pour dire aux humains ce qu'on ne peut pas leur dire en face. La Fontaine l'écrit lui-même : « Je me sers d'animaux pour instruire les hommes. » <strong>Pour chaque œuvre, choisis de quoi elle parle vraiment.</strong></p>
+      </div>
+      <div class="match-grid" id="oeuvres-grid"></div>
+      <div class="actions">
+        <button class="btn primary" data-check="oeuvres-grid" data-part="m9:grid">Vérifier</button>
+        <span class="verdict" id="oeuvres-grid-verdict" aria-live="polite"></span>
+      </div>
+      <div class="synth" id="oeuvres-grid-synth" hidden>
+        <h3>Le masque animal permet de tout dire.</h3>
+        <p>Critiquer le roi, une dictature, le racisme, ou raconter l'horreur des camps : les sujets sont souvent trop dangereux ou trop douloureux pour être abordés de front. L'animal crée une distance. On rit, on s'attache, et l'on reconnaît soudain les humains derrière les museaux. <em>Zootopie</em> appartient à cette famille.</p>
+      </div>
+      <div class="quiz-grid" id="oeuvres-quiz"></div>
+    </section>
+
   </div>
 </main>
 
@@ -556,7 +577,8 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
     { id: "m4b", name: "Déjouer les préjugés", parts: ["sort", "rire", "quiz"] },
     { id: "m5", name: "La peur", parts: ["grid", "quiz"] },
     { id: "m7", name: "Le micro", parts: ["sort", "quiz"] },
-    { id: "m8", name: "Les mots", parts: ["ws"] }
+    { id: "m8", name: "Les mots", parts: ["ws"] },
+    { id: "m9", name: "Les animaux-miroirs", parts: ["grid", "quiz"] }
   ];
   const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
@@ -909,6 +931,42 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
       options: ["Parce que celle qui contrôle la surveillance de la ville est aussi celle qui complote.", "Parce que les caméras sont en panne.", "Parce que Nick est filmé en train de voler."],
       why: "Surveiller peut servir la vérité… ou le pouvoir. C'est tout le thème de notre cycle « Surveiller... et s'enfuir » : l'outil de l'enquête peut aussi être l'outil du contrôle." }
   ], "m7:quiz");
+
+
+  /* --- Mission 9 : outro, les animaux-miroirs --- */
+  buildMatch("oeuvres-grid", [
+    { title: "<i>Le Roman de Renart</i>", sub: "Récits anonymes, Moyen Âge (XII<sup>e</sup>-XIII<sup>e</sup> siècles). Renart le goupil joue des tours au loup Ysengrin et au roi Noble, le lion.", answer: "ruse" },
+    { title: "<i>Fables</i>, Jean de La Fontaine", sub: "1668. Le lion, le loup, l'agneau… « Selon que vous serez puissant ou misérable, les jugements de cour vous rendront blanc ou noir.&nbsp;»", answer: "cour" },
+    { title: "<i>La Ferme des animaux</i>, George Orwell", sub: "Roman, 1945. Les animaux chassent le fermier, puis les cochons prennent le pouvoir. « Tous les animaux sont égaux, mais certains sont plus égaux que d'autres. »", answer: "revol" },
+    { title: "<i>Maus</i>, Art Spiegelman", sub: "Bande dessinée, 1980-1991. Les Juifs sont des souris, les nazis des chats. L'auteur raconte l'histoire de son père.", answer: "shoah" },
+    { title: "<i>Blacksad</i>, Juan Díaz Canales et Juanjo Guarnido", sub: "Bande dessinée, depuis 2000. John Blacksad, chat noir et détective privé, enquête dans l'Amérique des années 1950.", answer: "racisme" },
+    { title: "<i>Le Château des animaux</i>, Xavier Dorison et Félix Delep", sub: "Bande dessinée, 2019-2022. Dans une ferme dirigée par le taureau Silvio, une chatte et ses amis cherchent à se libérer.", answer: "resist" }
+  ], [
+    { v: "ruse", t: "Le faible qui se moque des puissants par la ruse" },
+    { v: "cour", t: "Le pouvoir du roi et l'injustice de la cour" },
+    { v: "revol", t: "Une révolution trahie qui devient une dictature" },
+    { v: "shoah", t: "Le génocide des Juifs, raconté par un survivant" },
+    { v: "racisme", t: "Le racisme, dans un polar à l'ancienne" },
+    { v: "resist", t: "Résister à un tyran sans prendre les armes" }
+  ]);
+  buildQuiz("oeuvres-quiz", [
+    { title: "D'où vient le mot « renard » ?", clue: "Au Moyen Âge, l'animal s'appelait le goupil. Renart était le prénom du héros des récits.",
+      q: "Que s'est-il passé ?",
+      options: ["Le personnage est devenu si célèbre que son prénom a remplacé le nom de l'animal.", "Le mot vient du grec, comme « Zootopie ».", "Les deux mots ont toujours existé ensemble."],
+      why: "Le succès du <i>Roman de Renart</i> a effacé le goupil : on dit « renard » à cause d'un personnage rusé. Le cliché du renard rusé est donc presque inscrit dans la langue. Nick Wilde en hérite." },
+    { title: "Pourquoi des souris et des chats ?", clue: "Dans <i>Maus</i>, les Juifs ont des têtes de souris et les nazis des têtes de chats.",
+      q: "Pourquoi Art Spiegelman a-t-il fait ce choix ?",
+      options: ["Il reprend l'image des nazis, qui traitaient les Juifs de vermine, pour la retourner contre eux.", "Parce que les souris sont plus faciles à dessiner.", "Pour en faire une histoire pour les petits."],
+      why: "La propagande nazie comparait les Juifs à des rats. Spiegelman prend cette insulte au pied de la lettre pour en montrer la violence. Le masque animal rend aussi le récit supportable." },
+    { title: "Blacksad, un cousin de notre cycle", clue: "Un chat détective, des ruelles sombres, du jazz, des femmes fatales&nbsp;: <i>Blacksad</i> reprend tous les codes du film noir, comme <i>Une vie de chat</i>.",
+      q: "Que partage-t-il avec <i>Zootopie</i> ?",
+      options: ["Une enquête policière qui révèle le racisme et la corruption d'une ville.", "Un héros lapin.", "Une fin où tout le monde chante."],
+      why: "Dans le tome 2, <i>Arctic-Nation</i>, des animaux blancs font régner la terreur sur les autres. Comme dans <i>Zootopie</i>, l'enquête mène au pouvoir, pas seulement au coupable." },
+    { title: "Ce que <i>Zootopie</i> ajoute", clue: "Chez La Fontaine ou Orwell, chaque animal représente un type d'humain : le lion est le roi, le renard est rusé, le cochon est avide.",
+      q: "Qu'est-ce que <i>Zootopie</i> fait de différent ?",
+      options: ["Il montre que l'espèce ne dit pas qui l'on est : il critique le cliché sur lequel repose la fable.", "Il donne à chaque animal un rôle fixe, comme La Fontaine.", "Il n'y a aucun rapport avec les fables."],
+      why: "Le film utilise la fable contre elle-même. Un renard peut être honnête, une brebis peut être dangereuse. La leçon n'est plus « méfie-toi du loup », mais « méfie-toi de ce que tu crois savoir sur le loup »." }
+  ], "m9:quiz");
 
   /* --- Mission 8 : mots mêlés --- */
   const WORDS = [

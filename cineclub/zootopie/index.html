@@ -242,6 +242,15 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
 .arme-col.preuve { background: var(--good-soft); border: 1px solid var(--good); }
 .arme-col.preuve h3 { color: var(--good); }
 .arme-paradoxe { font-size: .94rem; }
+.etym { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; max-width: 760px; }
+.etym-word { font-family: var(--f-display); font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1; }
+.etym-part.zoo { color: var(--fox); }
+.etym-part.topie { color: var(--badge); }
+.etym-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .etym-boxes { grid-template-columns: 1fr; } }
+.etym-box { border-radius: 8px; padding: 10px 12px; font-size: .94rem; }
+.etym-box.zoo { background: var(--fox-soft); border: 1px solid var(--fox); }
+.etym-box.topie { background: var(--badge-soft); border: 1px solid var(--badge); }
 .note-prof { font-size: .88rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; max-width: 75ch; }
 @media (prefers-reduced-motion: no-preference) {
   section.mission { animation: rise .25s ease; }
@@ -297,8 +306,17 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
       <div class="mission-head">
         <span class="axe">Axe 01 · L'hétérotopie républicaine</span>
         <span class="when avant">Avant ou après le film</span>
-        <h2>La ville-mosaïque</h2>
-        <p class="consigne">Il existe trois sortes de lieux. L'<strong>utopie</strong> est un paradis parfait qui n'existe nulle part. La <strong>dystopie</strong> est un cauchemar autoritaire dont on ne sort pas. L'<strong>hétérotopie</strong> (du grec <em>hétéro</em>, « autre », et <em>topos</em>, « lieu ») est un lieu bien réel où des mondes très différents vivent côte à côte, chacun avec ses règles. <strong>Range chaque exemple dans la bonne case.</strong></p>
+        <h2>Bienvenue à Zootopie</h2>
+        <p class="consigne">Avant de jouer, regarde bien le titre du film : il cache un petit cours de grec.</p>
+        <div class="etym">
+          <div class="etym-word"><span class="etym-part zoo">Zoo</span><span class="etym-part topie">topie</span></div>
+          <div class="etym-boxes">
+            <div class="etym-box zoo"><b>Zoo-</b> vient du grec <em>zôon</em>, « l'animal » (comme dans <em>zoo</em> ou <em>zoologie</em>).</div>
+            <div class="etym-box topie"><b>-topie</b> vient du grec <em>topos</em>, « le lieu » (comme dans <em>topographie</em>).</div>
+          </div>
+          <p><strong>Zootopie, c'est donc « le lieu des animaux ».</strong> Mais le mot fait aussi penser à <strong>utopie</strong>, inventé en 1516 par Thomas More : <em>ou-topos</em>, « le lieu qui n'existe nulle part ». La ville se présente comme un paradis… le film va vérifier si c'en est vraiment un.</p>
+        </div>
+        <p class="consigne">Le même <em>-topie</em> se retrouve dans trois mots. L'<strong>utopie</strong> (<em>ou</em>, « non ») est un paradis parfait qui n'existe nulle part. La <strong>dystopie</strong> (<em>dys</em>, « mauvais ») est un cauchemar autoritaire dont on ne sort pas. L'<strong>hétérotopie</strong> (<em>hétéro</em>, « autre ») est un lieu bien réel où des mondes très différents vivent côte à côte, chacun avec ses règles. Lis ce que dit Judy à la fin du film, puis <strong>range chaque exemple dans la bonne case.</strong></p>
         <blockquote class="judy"><p>« Quand j'étais petite, je pensais que Zootopie était un endroit parfait où tout le monde s'entendait bien et où chacun pouvait être ce qu'il voulait. Il se trouve que la vraie vie est un peu plus compliquée qu'un slogan écrit sur un autocollant. La vraie vie est embrouillée. Nous avons tous nos limites. Nous commettons tous des erreurs. Ce qui veut dire, si l'on voit le verre à moitié plein, que nous avons tous beaucoup en commun. Et plus on essaiera de se comprendre les uns les autres, plus chacun de nous sera exceptionnel. Mais il faut essayer. Peu importe à quelle espèce d'animal vous appartenez, je vous implore d'essayer de rendre le monde meilleur. Regardez en vous-même et reconnaissez que ce changement commence avec vous. Il commence avec moi. Il commence avec nous tous. »</p><cite>Judy Hopps, dans son discours final</cite></blockquote>
       </div>
       <div class="sort-grid" id="topia-grid"></div>
@@ -530,7 +548,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
 <script>
 (function () {
   const MISSIONS = [
-    { id: "m2", name: "La ville", parts: ["topia", "map", "quiz"] },
+    { id: "m2", name: "Bienvenue à Zootopie", parts: ["topia", "map", "quiz"] },
     { id: "m1", name: "L'histoire", parts: ["order"] },
     { id: "m6", name: "Les suspects", parts: ["grid", "quiz"] },
     { id: "m3", name: "Proies et prédateurs", parts: ["grid"] },

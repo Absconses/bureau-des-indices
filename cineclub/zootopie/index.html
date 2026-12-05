@@ -274,7 +274,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
   <div class="wrap" id="missions">
 
     <!-- MISSION 1 : l'histoire -->
-    <section class="mission" id="m1" role="tabpanel">
+    <section class="mission" id="m1" role="tabpanel" hidden>
       <div class="mission-head">
         <span class="when apres">Après le film</span>
         <h2>Le fil de l'enquête</h2>
@@ -293,7 +293,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
     </section>
 
     <!-- MISSION 2 : hétérotopie -->
-    <section class="mission" id="m2" role="tabpanel" hidden>
+    <section class="mission" id="m2" role="tabpanel">
       <div class="mission-head">
         <span class="axe">Axe 01 · L'hétérotopie républicaine</span>
         <span class="when avant">Avant ou après le film</span>
@@ -530,8 +530,8 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
 <script>
 (function () {
   const MISSIONS = [
-    { id: "m1", name: "L'histoire", parts: ["order"] },
     { id: "m2", name: "La ville", parts: ["topia", "map", "quiz"] },
+    { id: "m1", name: "L'histoire", parts: ["order"] },
     { id: "m6", name: "Les suspects", parts: ["grid", "quiz"] },
     { id: "m3", name: "Proies et prédateurs", parts: ["grid"] },
     { id: "m4", name: "Nature ou histoire", parts: ["sort", "quiz"] },

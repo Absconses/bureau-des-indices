@@ -364,8 +364,8 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
       <div class="mission-head">
         <span class="axe">Axe 03 · Contre l'essentialisme</span>
         <span class="when apres">Après le film</span>
-        <h2>Gidéon Grey : nature ou histoire ?</h2>
-        <p class="consigne">Enfant, le renard Gidéon Grey griffe Judy à la fête de la carotte. Adulte, il est devenu pâtissier et lui présente ses excuses. Pourquoi était-il violent ? <strong>Range chaque explication : « le biais » (la prétendue nature) ou « la vraie cause » (son histoire).</strong></p>
+        <h2>Nature ou histoire ?</h2>
+        <p class="consigne">Enfant, le renard Gidéon Grey griffe Judy à la fête de la carotte. Adulte, il est devenu pâtissier et lui présente ses excuses. Le film multiplie les cas où l'on explique un acte par l'espèce. <strong>Pour chaque situation, range l'explication : « le biais » (la prétendue nature de l'espèce) ou « la vraie cause » (l'histoire, les circonstances).</strong></p>
       </div>
       <div class="pair gideon-pair">
         <figure class="duo rumeur"><img id="gid-img1" alt="Enfant, Gidéon Grey plaque Judy au sol et la griffe à la joue."><figcaption><b>Avant</b> · enfant, il griffe Judy à la fête de la carotte</figcaption></figure>
@@ -379,6 +379,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
       <div class="synth" id="gideon-grid-synth" hidden>
         <h3>Une corrélation n'est pas une cause.</h3>
         <p>Gidéon était violent <em>et</em> c'était un renard : les deux choses vont ensemble (une corrélation), mais l'une n'explique pas l'autre. Sa violence venait de sa jeunesse, de son manque de confiance, de son envie d'être craint. La preuve : il a changé. Une « essence », elle, ne changerait jamais. Le film dit ainsi que <strong>la violence relève d'une histoire personnelle, jamais d'une nature biologique</strong>.</p>
+        <p>Et ça marche dans les deux sens : le préjugé accuse le renard, mais il innocente aussi la brebis. Qu'on soit accusé ou blanchi à cause de son espèce, c'est la même erreur. Pour comprendre un acte, il faut regarder l'histoire de la personne, pas son espèce.</p>
       </div>
       <div class="quiz-grid" id="gideon-quiz"></div>
     </section>
@@ -531,7 +532,7 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
     { id: "m1", name: "L'histoire", parts: ["order"] },
     { id: "m2", name: "La ville", parts: ["topia", "map", "quiz"] },
     { id: "m3", name: "Proies et prédateurs", parts: ["grid"] },
-    { id: "m4", name: "Gidéon Grey", parts: ["sort", "quiz"] },
+    { id: "m4", name: "Nature ou histoire", parts: ["sort", "quiz"] },
     { id: "m4b", name: "Les attendus", parts: ["sort", "rire", "quiz"] },
     { id: "m5", name: "La peur", parts: ["grid", "quiz"] },
     { id: "m6", name: "Les suspects", parts: ["grid", "quiz"] },
@@ -752,12 +753,16 @@ figure.slide figcaption { background: var(--surface); color: var(--muted); font-
 
   /* --- Mission 4 : Gidéon Grey --- */
   buildSort("gideon-grid", [
-    ["« Il est violent parce que c'est un renard. »", "biais"],
-    ["« Les renards sont rusés et cruels, c'est dans leur sang. »", "biais"],
-    ["« Un prédateur reste un prédateur : il finit toujours par mordre. »", "biais"],
-    ["Il était jeune et ne savait pas gérer sa colère.", "cause"],
-    ["Il manquait de confiance en lui et voulait qu'on le craigne.", "cause"],
-    ["Adulte, il est devenu pâtissier, il a réfléchi et il s'excuse.", "cause"]
+    ["<b>Gidéon, enfant, griffe Judy.</b> « Il est violent parce que c'est un renard. »", "biais"],
+    ["<b>Gidéon, enfant, griffe Judy.</b> Il était jeune, manquait de confiance en lui et voulait qu'on le craigne.", "cause"],
+    ["<b>Nick vit de petites arnaques.</b> « Normal, c'est un renard : rusé et malhonnête de naissance. »", "biais"],
+    ["<b>Nick vit de petites arnaques.</b> Enfant, les scouts l'ont muselé et rejeté : il a décidé de devenir ce qu'on voyait en lui.", "cause"],
+    ["<b>Manchas et M. Otterton deviennent sauvages.</b> « C'est dans leur biologie : les prédateurs redeviennent sauvages. »", "biais"],
+    ["<b>Manchas et M. Otterton deviennent sauvages.</b> On leur a tiré dessus un sérum fabriqué avec les hurleurs nocturnes.", "cause"],
+    ["<b>À l'école de police, Judy échoue d'abord.</b> « C'est une lapine, elle est trop petite pour être policière. »", "biais"],
+    ["<b>À l'école de police, Judy échoue d'abord.</b> Le parcours est fait pour les grands animaux : elle s'entraîne et trouve sa propre méthode.", "cause"],
+    ["<b>Bellwether organise le complot.</b> « Impossible, une petite brebis ne ferait de mal à personne. »", "biais"],
+    ["<b>Bellwether organise le complot.</b> Méprisée par le maire Lionheart, elle veut prendre le pouvoir.", "cause"]
   ], [["biais", "Le biais", "alt"], ["cause", "La vraie cause", "mid"]], "m4:sort");
   buildQuiz("gideon-quiz", [
     { title: "Judy répète l'erreur", clue: "Les animaux devenus sauvages sont tous des prédateurs. À la conférence de presse, Judy en conclut que c'est peut-être dans leur biologie, dans leur ADN.",
